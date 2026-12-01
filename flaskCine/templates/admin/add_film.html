@@ -1,0 +1,58 @@
+{% extends "admin/base_admin.html" %}
+
+{% block titre %}Accueil - Cinéma du Castor{% endblock %}
+
+{% block contenu %}
+
+    <h4>Ajouter un film</h4>
+    <form method="POST">
+        <div class="mb-2">
+            <label>Film :</label>
+            <input type="text" name="titre" class="form-control" placeholder="Veuillez saisir du texte..." required>
+        </div>
+
+        <div class="mb-2">
+            <label>Durée :</label>
+            <input type="text" name="duree" class="form-control" placeholder="Veuillez saisir du texte..." required>
+        </div>
+
+        <div class="mb-2 form-check">
+            <input type="checkbox" name="interdit" id="interdit" class="form-check-input">
+            <label for="interdit" class="form-check-label">Interdit aux moins de 16 ans</label>
+        </div>
+
+        <div class="mb-2">
+            <label>Langue :</label>
+            <select name="langue" class="form-control">
+                <option value="VF">VF</option>
+                <option value="VO">VO</option>
+                <option value="VOSTFR">VOSTFR</option>
+            </select>
+        </div>
+
+        <div class="mb-2">
+            <label>Résumé :</label>
+            <textarea name="resume" rows="3" class="form-control" placeholder="Veuillez saisir du texte..." required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Nom du fichier affiche (ex: affiche-film.jpg) :</label>
+            <input type="text" name="affiche" class="form-control" placeholder="Veuillez saisir du texte..." required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Ajouter le film</button>
+    </form>
+
+        <h3>Administration du site</h3>
+{% endblock %}
+
+{% if message %}
+    <div class="alert alert-danger" role="alert">
+        {{ message }}
+    </div>
+{% endif %}
+
+<footer class="pied mt-auto">
+    BTS CIEL Simone de Beauvoir, 2026
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap.... </script>
