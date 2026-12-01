@@ -112,7 +112,7 @@ def getseances(numSalle):
 
 @app.route('/admin')
 def admin_accueil():
-    return render_template('base_admin.html', action='accueil')
+    return render_template('admin/base_admin.html', action='accueil')
 
 @app.route('/admin/films')
 def voir_films():
@@ -121,10 +121,14 @@ def voir_films():
         cursor.execute("SELECT * FROM film")
         films = cursor.fetchall()
     conn.close()
-    return render_template('base_admin.html', action='voir_films', films=films)
+    return render_template('admin/base_admin.html', action='voir_films', films=films)
 
 @app.route('/admin/ajouter_film', methods=['GET', 'POST'])
 def ajouter_film():
+    LANGUES = ['VF', 'VO', 'VOSTFR']
+    msg_erreur = "Le formulaire contient des erreurs, merci de vérifier vos information"
+
+
     if request.method == 'POST':
         titre = request.form['titre']
         duree = request.form['duree']
@@ -132,6 +136,23 @@ def ajouter_film():
         langue = request.form['langue']
         resume = request.form['resume']
         affiche = request.form['affiche']
+
+
+        if langue not in LANGUES:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+
+        try:
+            duree = int(request.form['duree'])
+        except ValueError:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+        if duree < 2 or duree > 599:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+        if len(resume) > 599:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
 
         conn = get_db_connection()
         with conn.cursor() as cursor:
@@ -141,9 +162,7 @@ def ajouter_film():
         conn.commit()
         conn.close()
 
-        return redirect(url_for('voir_films'))
-
-    return render_template('base_admin.html', action='ajouter_film')
+    return render_template("admin/add_film.html")
 
 
 @app.route('/admin/seances')
@@ -159,7 +178,7 @@ def voir_seances():
         cursor.execute(sql)
         seances = cursor.fetchall()
     conn.close()
-    return render_template('base_admin.html', action='voir_seances', seances=seances)
+    return render_template('admin/base_admin.html', action='voir_seances', seances=seances)
 
 
 @app.route('/admin/ajouter_seance', methods=['GET', 'POST'])
@@ -183,7 +202,7 @@ def ajouter_seance():
         films = cursor.fetchall()
     conn.close()
 
-    return render_template('base_admin.html', action='ajouter_seance', films=films)
+    return render_template('admin/base_admin.html', action='ajouter_seance', films=films)
 
 
 if __name__ == '__main__':

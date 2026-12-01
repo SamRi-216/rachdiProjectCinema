@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "admin/base_admin.html" %}
 
 {% block titre %}Accueil - Cinéma du Castor{% endblock %}
 
@@ -19,47 +19,6 @@
                 {% endfor %}
             </tbody>
         </table>
-
-    {% elif action == 'ajouter_film' %}
-    <h4>Ajouter un film</h4>
-    <form method="POST">
-        <div class="mb-2">
-            <label>Titre :</label>
-            <input type="text" name="titre" class="form-control" required>
-        </div>
-
-        <div class="mb-2">
-            <label>Durée :</label>
-            <input type="time" step="1" name="duree" class="form-control" required>
-        </div>
-
-        <div class="mb-2 form-check">
-            <input type="checkbox" name="interdit" id="interdit" class="form-check-input">
-            <label for="interdit" class="form-check-label">Interdit aux moins de 16 ans</label>
-        </div>
-
-        <div class="mb-2">
-            <label>Langue :</label>
-            <select name="langue" class="form-control">
-                <option value="VF">VF</option>
-                <option value="VO">VO</option>
-                <option value="VOSTR">VOSTR</option>
-            </select>
-        </div>
-
-        <div class="mb-2">
-            <label>Résumé :</label>
-            <textarea name="resume" rows="3" class="form-control"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label>Nom du fichier affiche (ex: affiche-film.jpg) :</label>
-            <input type="text" name="affiche" class="form-control">
-        </div>
-
-        <button type="submit" class="btn btn-primary">Ajouter le film</button>
-    </form>
-
 
     {% elif action == 'voir_seances' %}
     <h4>Liste des séances</h4>
@@ -116,7 +75,6 @@
         <button type="submit" class="btn btn-primary">Ajouter la séance</button>
     </form>
 
-</div>
 
     {% else %}
         <h3>Administration du site</h3>
