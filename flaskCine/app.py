@@ -1,4 +1,5 @@
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request, redirect, url_for
+
 import pymysql
 
 from config import Config
@@ -25,7 +26,7 @@ def home():
         # 2. Exécution de la requête SQL
         with connection.cursor() as cursor:
             cursor.execute("SELECT * FROM seance WHERE horaire >= NOW();")
-            resultat = cursor.fetchone() # ou fetchall() pour obtenir tous les résultats
+            resultat = cursor.fetchall() # ou fetchall() pour obtenir tous les résultats
             print(resultat)
 
         # 3. Affichage du résultat au format JSON
@@ -68,6 +69,7 @@ def film(id_film):
         return render_template('film.html' , film=resultat)
 
 
+
 @app.route('/getseances/<int:numSalle>', methods=['GET'])
 def getseances(numSalle):
     connection = None
@@ -102,6 +104,102 @@ def getseances(numSalle):
         # 4. Fermeture propre de la connexion
         if connection and connection.open:
             connection.close()
+
+
+@app.route('/admin')
+def admin_accueil():
+    return render_template('admin/base_admin.html', action='accueil')
+
+@app.route('/admin/films')
+def voir_films():
+    conn = get_db_connection()
+    with conn.cursor() as cursor:
+        cursor.execute("SELECT * FROM film")
+        films = cursor.fetchall()
+    conn.close()
+    return render_template('admin/base_admin.html', action='voir_films', films=films)
+
+@app.route('/admin/ajouter_film', methods=['GET', 'POST'])
+def ajouter_film():
+    LANGUES = ['VF', 'VO', 'VOSTFR']
+    msg_erreur = "Le formulaire contient des erreurs, merci de vérifier vos information"
+
+
+    if request.method == 'POST':
+        titre = request.form['titre']
+        duree = request.form['duree']
+        interdit = 1 if 'interdit' in request.form else 0
+        langue = request.form['langue']
+        resume = request.form['resume']
+        affiche = request.form['affiche']
+
+
+        if langue not in LANGUES:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+
+        try:
+            duree = int(request.form['duree'])
+        except ValueError:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+        if duree < 2 or duree > 599:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+        if len(resume) > 599:
+            return render_template("admin/add_film.html", message=msg_erreur)
+
+
+        conn = get_db_connection()
+        with conn.cursor() as cursor:
+            sql = """INSERT INTO film (titre, duree, `interdit_-16_ans`, langue, resume, affiche) 
+                     VALUES (%s, %s, %s, %s, %s, %s)"""
+            cursor.execute(sql, (titre, duree, interdit, langue, resume, affiche))
+        conn.commit()
+        conn.close()
+
+    return render_template("admin/add_film.html")
+
+
+@app.route('/admin/seances')
+def voir_seances():
+    conn = get_db_connection()
+    with conn.cursor() as cursor:
+        sql = """
+            SELECT seance.id, seance.horaire, film.titre, seance.id_salle
+            FROM seance
+            JOIN film ON seance.id_film = film.id
+            ORDER BY seance.horaire ASC
+        """
+        cursor.execute(sql)
+        seances = cursor.fetchall()
+    conn.close()
+    return render_template('admin/base_admin.html', action='voir_seances', seances=seances)
+
+
+@app.route('/admin/ajouter_seance', methods=['GET', 'POST'])
+def ajouter_seance():
+    conn = get_db_connection()
+
+    if request.method == 'POST':
+        horaire = request.form['horaire']
+        id_film = request.form['id_film']
+        id_salle = request.form['id_salle']
+
+        with conn.cursor() as cursor:
+            sql = "INSERT INTO seance (horaire, id_film, id_salle) VALUES (%s, %s, %s)"
+            cursor.execute(sql, (horaire, id_film, id_salle))
+        conn.commit()
+        conn.close()
+        return redirect(url_for('voir_seances'))
+
+    with conn.cursor() as cursor:
+        cursor.execute("SELECT id, titre FROM film")
+        films = cursor.fetchall()
+    conn.close()
+
+    return render_template('admin/base_admin.html', action='ajouter_seance', films=films)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
