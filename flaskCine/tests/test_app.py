@@ -8,4 +8,4 @@ def test_titre_accueil():
 
    assert response.status_code == 200
    html = response.get_data(as_text=True)
-   assert "Accueil - Cinéma du Castor" in html
+   assert "Accueil - Cinéma du Canard" in html

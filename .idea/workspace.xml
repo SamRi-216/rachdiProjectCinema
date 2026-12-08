@@ -5,9 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="df93104f-05d0-4891-82e5-54b2c8889331" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/flaskCine/tests/test_app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flaskCine/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/flaskCine/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flaskCine/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/flaskCine/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flaskCine/tests/test_app.py" beforeDir="false" afterPath="$PROJECT_DIR$/flaskCine/tests/test_app.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,24 +20,29 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="développement" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "SamRi-216"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;SamRi-216&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/SamRi-216/rachdiProjectCinema.git",
-    "accountId": "021c8a21-3171-4a50-89fe-e22ec9493766"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SamRi-216/rachdiProjectCinema.git&quot;,
+    &quot;accountId&quot;: &quot;021c8a21-3171-4a50-89fe-e22ec9493766&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6,
-  "fromUser": false
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NBJYrNuoayUynVA3zTPBlD6p2Z" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -56,7 +59,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "développement",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/sami.ra/Documents/rachdiProjectCinema",
     "nodejs_package_manager_path": "npm"
   }
