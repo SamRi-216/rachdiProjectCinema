@@ -68,10 +68,6 @@ def film(id_film):
             connection.close()
         return render_template('film.html' , film=resultat)
 
-@app.route('/test')
-def test():
-
-    return render_template('formulaire.html')
 
 
 @app.route('/getseances/<int:numSalle>', methods=['GET'])
