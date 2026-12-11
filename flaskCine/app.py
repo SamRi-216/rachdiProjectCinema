@@ -81,11 +81,12 @@ def getseances(numSalle):
         with connection.cursor() as cursor:
             query = """ 
                         SELECT f.titre AS titre,
-                        DATE_FORMAT(se.horaire, '%%Y-%%m-%%d %%H:%%i') AS horaire, f.langue  AS version,f.`interdit_-16_ans`  AS interdiction_16 
+                        DATE_FORMAT(se.horaire, '%%Y-%%m-%%d %%H:%%i') AS horaire, f.langue  AS version,f.`interdit_-16_ans`  AS interdiction 
                         FROM seance se
                         JOIN film f ON se.id_film = f.id
                         JOIN salle sa ON se.id_salle = sa.id
-                        WHERE sa.numero_salle = %s
+                        WHERE sa.numero_salle = %s AND horaire >= NOW()
+                        ORDER BY se.horaire ASC;
             """
             print ( query, numSalle)
             cursor.execute(query, (numSalle,))
