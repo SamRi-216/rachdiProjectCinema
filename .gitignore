@@ -3,3 +3,4 @@ flaskCine/config.env.py
 /flaskCine/__pycache__
 /flaskCine/__pycache__
 .idea/workspace.xml
+/.idea
